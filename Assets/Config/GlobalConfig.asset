@@ -12,35 +12,217 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 840bfc6650204a34788c60585a6e6c90, type: 3}
   m_Name: GlobalConfig
   m_EditorClassIdentifier: 
-  spawnableObjects:
+  enemies:
   - prefab: {fileID: 9117074348808057536, guid: 8044d041d5405d44ba3ac205b5006ab3, type: 3}
     maxPoolSize: 20
     objectType: EnemyBasic
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active:
+    - {fileID: 0}
+    - {fileID: 0}
   - prefab: {fileID: 9117074348808057536, guid: 3a8ff453d5ebe0445901d6944e30ef38, type: 3}
     maxPoolSize: 20
     objectType: EnemyFast
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active: []
   - prefab: {fileID: 9117074348808057536, guid: eb9267961616e4b44b9609efa2e548e2, type: 3}
     maxPoolSize: 20
     objectType: EnemyHeavy
-  - prefab: {fileID: 9117074348808057536, guid: 017c67bfcfda67147ac9e2e599567462, type: 3}
-    maxPoolSize: 20
-    objectType: EnemyGreen
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active: []
   - prefab: {fileID: 9117074348808057536, guid: 36cfd865e76f4694cb3c9f82791d5bec, type: 3}
     maxPoolSize: 20
     objectType: EnemyBlue
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active: []
+  - prefab: {fileID: 9117074348808057536, guid: 017c67bfcfda67147ac9e2e599567462, type: 3}
+    maxPoolSize: 20
+    objectType: EnemyGreen
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active: []
   - prefab: {fileID: 9117074348808057536, guid: c8e993c648931df4bb318b0730c4d001, type: 3}
     maxPoolSize: 1
     objectType: EnemyBoss
+    pool:
+    - {fileID: 0}
+    active: []
   - prefab: {fileID: 1531196551610668500, guid: 2b7480e0342d1fb45a2c6e340546309b, type: 3}
     maxPoolSize: 5
     objectType: EnemyBW
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active: []
+  droppables:
+  - prefab: {fileID: 301968692461747684, guid: a502f1f6d1e3cb84783d13c30cfb67fc, type: 3}
+    maxPoolSize: 5
+    objectType: Potion
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active:
+    - {fileID: 0}
+  - prefab: {fileID: 3865049023897099380, guid: 86fc973b5f38446439bf76c4cf3556d0, type: 3}
+    maxPoolSize: 5
+    objectType: SpeedBoost
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active: []
+  - prefab: {fileID: 8038104288353414148, guid: 2494d26120db9204295302baa3ea8a8a, type: 3}
+    maxPoolSize: 5
+    objectType: Multicolor
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active:
+    - {fileID: 0}
+  projectiles:
+  - prefab: {fileID: 5721063992142405918, guid: f5d507f1a62c57943bcf1e2867f6c402, type: 3}
+    maxPoolSize: 20
+    objectType: Projectile
+    pool:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    active: []
   spawnDelay: 3
   minDistanceBetweenEnemies: 2
   spawnOffsetFromScreen: 1
   maxProjectiles: 20
   maxPotions: 10
-  potionDropChance: 0.3
+  droppableChance: 0.3
   objectTagsThatDontCollideWithProjectiles:
   - TriggerButton
   - Potion
   - Zone
+  - PowerUp

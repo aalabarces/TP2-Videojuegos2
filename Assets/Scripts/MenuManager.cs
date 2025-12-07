@@ -5,7 +5,8 @@ using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
-    public static MenuManager Instance { get; private set; }
+    [SerializeField] TMPro.TextMeshProUGUI maxScoreText;
+    [SerializeField] TMPro.TextMeshProUGUI deathCountText;
     [SerializeField] private Button buttonStart;
     [SerializeField] private Button buttonContinue;
     [SerializeField] private Button buttonExit;
@@ -20,9 +21,6 @@ public class MenuManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
-
         buttonContinue.gameObject.SetActive(PlayerPrefs.HasKey("currentLevel"));
     }
 
@@ -50,6 +48,27 @@ public class MenuManager : MonoBehaviour
         foreach (var btn in buttons)
         {
             btn.onClick.AddListener(() => AudioManager.Instance.PlaySound("UI_Click"));
+        }
+
+        if (PlayerPrefs.HasKey("maxScore"))
+        {
+            int maxScore = PlayerPrefs.GetInt("maxScore");
+            maxScoreText.text = "Puntaje Máximo: " + maxScore.ToString();
+            maxScoreText.gameObject.SetActive(true);
+        }
+        else
+        {
+            maxScoreText.gameObject.SetActive(false);
+        }
+        if (PlayerPrefs.HasKey("deathCount"))
+        {
+            int deathCount = PlayerPrefs.GetInt("deathCount");
+            deathCountText.text = "Muertes: " + deathCount.ToString();
+            deathCountText.gameObject.SetActive(true);
+        }
+        else
+        {
+            deathCountText.gameObject.SetActive(false);
         }
     }
 

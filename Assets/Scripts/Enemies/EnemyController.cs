@@ -8,6 +8,8 @@ using Random = UnityEngine.Random;
 [RequireComponent(typeof(SpriteRenderer))]
 public class Enemy : MonoBehaviour
 {
+
+    public static event Action<Enemy> OnEnemyDeath;
     public Rigidbody2D rb;
     protected Animator animator;
     protected SpriteRenderer sr;
@@ -86,14 +88,13 @@ public class Enemy : MonoBehaviour
 
     public virtual void Die()
     {
+        OnEnemyDeath?.Invoke(this);
         animator.SetBool("isDead", true);
         AudioManager.Instance.PlaySound("FX_Explosion");
         Utils.Instance.ChangeLayerTo(this.gameObject, "Non-interactable");
-        GameManager.Instance.PlayerKilledEnemy(gameObject);
-        // Invoke(nameof(TellSpawnManagerToKillMe), 0.5f);
-        if (Random.value < GameManager.Instance.globalConfig.potionDropChance)
+        if (Random.value < GameManager.Instance.globalConfig.droppableChance)
         {
-            SpawnManager.Instance.SpawnPotionAtPosition(transform.position);
+            SpawnManager.Instance.SpawnDroppableAtPosition(transform.position);
         }
     }
 

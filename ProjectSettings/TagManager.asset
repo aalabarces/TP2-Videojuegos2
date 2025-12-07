@@ -10,6 +10,7 @@ TagManager:
   - Cannon
   - Potion
   - Zone
+  - PowerUp
   layers:
   - Default
   - TransparentFX

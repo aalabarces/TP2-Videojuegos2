@@ -51,7 +51,9 @@ enemigo que dispara
 
 /
 Tercer acto
-Kill Boss
+La última batalla, la final, la que terminará con todas las batallas habidas y por haber, la definitiva, la que determinará al campeón, al héroe, al sujeto capaz de haberse enfrentado a todos y sobrevivido, el salvador, aquel que triunfó en la mayor de las adversidades, el ganador
+/ o /
+KILL BOSS
 
 Hacé uso de todo lo aprendido en esta aventura
 y vencé al enemigo final

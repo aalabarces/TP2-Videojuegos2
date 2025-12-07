@@ -38,17 +38,14 @@ public class EnemyBW : Enemy
     {
         deathZoneSpawned = true;
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
-        sr.color = new Color(255f/255f, 0f/255f, 0f/255f, 1f);
-        yield return new WaitForSeconds(0.2f);
-        sr.color = new Color(205f/255f, 0f/255f, 0f/255f, 1f);
-        yield return new WaitForSeconds(0.3f);
-        sr.color = new Color(255f/255f, 0f/255f, 0f/255f, 1f);
-        yield return new WaitForSeconds(0.1f);
-        sr.color = new Color(155f/255f, 0f/255f, 0f/255f, 1f);
-        yield return new WaitForSeconds(0.2f);
-        sr.color = new Color(255f/255f, 0f/255f, 0f/255f, 1f);
-        yield return new WaitForSeconds(0.2f);
-        sr.color = Color.white;
+        for (int i = 0; i < 5; i++)
+        {
+            sr.color = Color.red;
+            yield return new WaitForSeconds(0.1f);
+            sr.color = new Color(155f/255f, 0f/255f, 0f/255f, 1f);
+            yield return new WaitForSeconds(0.1f);
+        }
+        sr.color = Color.white; // back to white for explosion to be normal colored
         Die();
         SpawnDeathZone(transform.position);
     }

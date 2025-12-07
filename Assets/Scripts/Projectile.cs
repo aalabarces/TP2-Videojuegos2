@@ -16,6 +16,7 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float strength = 1f;
     private Vector2 direction = Vector2.up;
     [SerializeField] private Color color = Color.white;
+    public bool isMulticolor = false;
 
     void Awake()
     {
@@ -75,7 +76,16 @@ public class Projectile : MonoBehaviour
             return;
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            collision.gameObject.GetComponent<Enemy>().GetHit(strength, color);
+            if (isMulticolor)
+            {
+                Debug.Log("Multicolor projectile hit an enemy.");
+                Color enemyColor = collision.gameObject.GetComponent<Enemy>().color;
+                collision.gameObject.GetComponent<Enemy>().GetHit(strength, enemyColor);
+            }
+            else
+            {
+                collision.gameObject.GetComponent<Enemy>().GetHit(strength, color);
+            }
         }
         if (collision.gameObject.CompareTag("Player"))
         {

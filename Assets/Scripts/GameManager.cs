@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,11 +18,14 @@ public class GameManager : MonoBehaviour
     public LevelData currentLevelData;
     public bool isGameActive { get; private set; } = false;
     public bool isSpawningAllowed { get; private set; } = false;
-    public int currentWave { get; private set; } = 1;
     public bool timerIsActive { get; private set; } = false;
     public float gameTimer { get; private set; } = 300f;
     [SerializeField] private float fakeTimer;
     public int score { get; private set; } = 0;
+
+    public event Action<int> OnScoreChanged;
+    public event Action<float> OnTimerUpdated;
+
     public Dictionary<string, IGameState> gameStates = new Dictionary<string, IGameState>();
     public IGameState currentState;
     private Coroutine rutinaSpawn;
@@ -40,6 +44,7 @@ public class GameManager : MonoBehaviour
         gameStates.Add("Pause", new PauseState());
         currentState = gameStates["Inactive"]; // initial state
         currentState.EnterState(this);
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void Update()
@@ -129,20 +134,24 @@ public class GameManager : MonoBehaviour
         {
             case 1f:
                 UIManager.Instance.HideHearts();
+                UIManager.Instance.MakeScoreUgly();
                 ChangeState(gameStates["Dialogue"]);
                 yield return DialogueManager.Instance.PlayDialogueSequence("Act1_Intro");
                 yield return new WaitUntil(() => Input.anyKey);
                 break;
             case 1.5f:
+                UIManager.Instance.MakeScoreNice();
                 UIManager.Instance.ChangeLivesTextToHearts();
                 UIManager.Instance.HideFakeBack();
                 break;
             case 2f:
+                UIManager.Instance.MakeScoreNice();
                 UIManager.Instance.ChangeLivesTextToHearts();
                 UIManager.Instance.HideFakeBack();
                 SpawnManager.Instance.ChangeEnemyStatesToSeek();
                 break;
             case 3f:
+                UIManager.Instance.MakeScoreNice();
                 UIManager.Instance.ChangeLivesTextToHearts();
                 UIManager.Instance.HideFakeBack();
                 ChangeState(gameStates["Dialogue"]);
@@ -153,7 +162,7 @@ public class GameManager : MonoBehaviour
                 break;
         }
         
-        ChangeState(gameStates["Inactive"]);
+        if (currentState != gameStates["Inactive"]) ChangeState(gameStates["Inactive"]);
 
         // Start Countdown
         uiManager.countdownText.gameObject.SetActive(true);
@@ -173,12 +182,13 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("No timer for this act.");
             timerIsActive = false;
-            uiManager.UpdateTimer(0);
+            OnTimerUpdated?.Invoke(0);
             uiManager.prettyTimer.SetActive(false);
         }
         SpawnManager.Instance.SpawnFirstEnemyForCurrentLevel();
         yield return new WaitForSeconds(1);
         uiManager.HideCountdownText();
+        uiManager.ShowHud();
     }
 
 
@@ -221,15 +231,15 @@ public class GameManager : MonoBehaviour
         yield return null;
     }
 
-    public void PlayerKilledEnemy(GameObject enemy)
+    public void PlayerKilledEnemy(Enemy enemy) 
     {
-        IncreaseScore(enemy.GetComponent<Enemy>().scoreValue * currentWave);
+        IncreaseScore(enemy.scoreValue);
     }
 
     public void IncreaseScore(float points)
     {
-        score += (int)points; //FLOAT TO INT
-        uiManager.UpdateScore(score);
+        score += (int)points;
+        OnScoreChanged?.Invoke(score);
     }
 
     public void handleTimer()
@@ -240,14 +250,14 @@ public class GameManager : MonoBehaviour
         if (currentLevel == 1f)
         {
             // Fake timer logic for Act 1
-            float randomSpeed = Random.Range(0.01f, 1f);
+            float randomSpeed = UnityEngine.Random.Range(0.01f, 1f);
             fakeTimer -= Time.deltaTime * randomSpeed;
-            uiManager.UpdateTimer(fakeTimer);
+            OnTimerUpdated?.Invoke(fakeTimer);
 
         }
         else
         {
-            uiManager.UpdateTimer(gameTimer);
+            OnTimerUpdated?.Invoke(gameTimer);
         }
         // si el timer llega a 0 y el juego esta activo, termina la wave
         if (gameTimer <= 0 && isGameActive)
@@ -261,7 +271,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator TimeIsUp()
     {
         gameTimer = 0;
-        uiManager.UpdateTimer(gameTimer);
+        OnTimerUpdated?.Invoke(gameTimer);
         ChangeState(gameStates["Inactive"]);
         switch (currentLevel)
         {
@@ -289,6 +299,7 @@ public class GameManager : MonoBehaviour
     }
     public void RestartGame()
     {
+        score = 0;
         Debug.Log("Restarting Game...");
         StartCoroutine(StartAct(PlayerPrefs.GetFloat("currentLevel", 1)));
     }
@@ -300,6 +311,12 @@ public class GameManager : MonoBehaviour
 
     public IEnumerator BossDefeated(Boss boss)
     {
+        int maxScore = PlayerPrefs.GetInt("maxScore", 0);
+        if (score > maxScore)
+        {
+            PlayerPrefs.SetInt("maxScore", score);
+            PlayerPrefs.Save();
+        }
         ChangeState(gameStates["Dialogue"]);
         yield return DialogueManager.Instance.PlayDialogueSequence("VictoryAct3");
         uiManager.ShowVictoryScreen();
@@ -316,16 +333,25 @@ public class GameManager : MonoBehaviour
         player.ResetPlayer();
         SpawnManager.Instance.RetrieveAllEnemies();
         SpawnManager.Instance.RetrieveAllProjectiles();
-        SpawnManager.Instance.RetrieveAllPotions();
+        SpawnManager.Instance.RetrieveAllDroppables();
         uiManager.HideEverything();
         yield return null;
     }
 
     public void OnExitGameScene()
     {
+        score = 0;
         Debug.Log("Exiting Game Scene...");
+        // Cleanup: Stop listening when leaving the game 
+        Enemy.OnEnemyDeath -= PlayerKilledEnemy;
+        
         ChangeState(gameStates["Inactive"]);
         SpawnManager.Instance.ResetState();
         // StopCoroutine(rutinaSpawn);
+    }
+
+    public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "Game") Enemy.OnEnemyDeath += PlayerKilledEnemy;
     }
 }

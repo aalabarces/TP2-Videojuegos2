@@ -63,7 +63,7 @@ public class DialogueManager : MonoBehaviour
         Debug.Log("Playing dialogue sequence: " + sequenceKey);
         Speaker agus = dialogueConfig.GetSpeakerByName("Agustincito");
         Speaker doctor = dialogueConfig.GetSpeakerByName("Dr. Cromático");
-        Speaker narrator = dialogueConfig.GetSpeakerByName("Narrador");
+        Speaker narrator = dialogueConfig.GetSpeakerByName("El Messias");
         UIManager.Instance.dialogue.SetActive(true);
         switch (sequenceKey)
         {

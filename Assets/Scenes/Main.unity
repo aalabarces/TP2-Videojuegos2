@@ -248,7 +248,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projectilePrefab: {fileID: 5721063992142405918, guid: f5d507f1a62c57943bcf1e2867f6c402, type: 3}
-  potionPrefab: {fileID: 301968692461747684, guid: a502f1f6d1e3cb84783d13c30cfb67fc, type: 3}
+  spawnDelay: 0
 --- !u!1 &923517318
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,6 +378,7 @@ MonoBehaviour:
       availableEnemies: []
       firstEnemyType: 
       maxEnemiesAtOnce: 0
+    spawnInterval: 0
     titles:
       act: 0
       title: 

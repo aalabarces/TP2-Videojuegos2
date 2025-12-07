@@ -56,11 +56,39 @@ public class UIManager : MonoBehaviour
         }
         restartBtn.onClick.AddListener(OnRestartButtonClicked);
         exitBtn.onClick.AddListener(BackToMainMenu);
+        
         UpdateScore(GameManager.Instance.score);
         UpdateTimer(GameManager.Instance.gameTimer);
+
+        GameManager.Instance.OnScoreChanged += UpdateScore;
+        GameManager.Instance.OnTimerUpdated += UpdateTimer;
+        
+        Player player = FindObjectOfType<Player>();
+        if (player != null)
+        {
+            InitializeHearts(player.maxLives);
+            UpdateLives(player.currentLives);
+            player.OnLivesChanged += UpdateLives;
+        }
+
         HideEverything();
         getVolumeSettingsFromPrefsAndApply();
         addEventListenersToVolumeSliders();
+    }
+
+    void OnDisable()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnScoreChanged -= UpdateScore;
+            GameManager.Instance.OnTimerUpdated -= UpdateTimer;
+        }
+        
+        Player player = FindObjectOfType<Player>();
+        if (player != null)
+        {
+            player.OnLivesChanged -= UpdateLives;
+        }
     }
 
     public void HideEverything()
@@ -382,5 +410,18 @@ public class UIManager : MonoBehaviour
                 AudioManager.Instance.PlaySound("UI_Click");
             });
         }
+    }
+
+    public void MakeScoreUgly()
+    {
+        scoreText.color = Color.white;
+        scoreText.fontSize = 36;
+        scoreText.fontStyle = (FontStyles)FontStyle.Normal;
+    }
+    public void MakeScoreNice()
+    {
+        scoreText.color = Color.black;
+        scoreText.fontSize = 56;
+        scoreText.fontStyle = (FontStyles)FontStyle.Bold;
     }
 }

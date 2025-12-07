@@ -1,5 +1,6 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using System;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteRenderer))]
@@ -7,6 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class Player : MonoBehaviour
 {
+    public event Action<int> OnLivesChanged;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -19,6 +21,8 @@ public class Player : MonoBehaviour
     [SerializeField]
     private float speed = 10.0f;
     [SerializeField]
+    private float defaultSpeed = 10.0f;
+    [SerializeField]
     private float rotationSpeed = 200.0f;
     [SerializeField]
     private float fireRate = 2f;
@@ -27,6 +31,9 @@ public class Player : MonoBehaviour
     [SerializeField]
     public float frequency = 20f;
     public bool isFiring { get; private set; } = false;
+    public bool isMulticolor { get; private set; } = false;
+    private Coroutine multiColorCoroutine;
+    private Color currentZone = Color.white;
 
     void Awake()
     {
@@ -39,7 +46,7 @@ public class Player : MonoBehaviour
     {
         currentLives = maxLives;
         UIManager.Instance.InitializeHearts(maxLives);
-        UIManager.Instance.UpdateLives(currentLives);
+        OnLivesChanged?.Invoke(currentLives);
     }
     void FixedUpdate()
     {
@@ -119,6 +126,7 @@ public class Player : MonoBehaviour
             Color otherColorWithoutAlpha = new Color(otherColor.r, otherColor.g, otherColor.b, 1f);
             spriteRenderer.color = otherColorWithoutAlpha;
             cannonSpriteRenderer.color = otherColorWithoutAlpha;
+            currentZone = otherColorWithoutAlpha;
         }
     }
     private void OnTriggerExit2D(Collider2D other)
@@ -130,21 +138,28 @@ public class Player : MonoBehaviour
             Debug.Log($"Exited a Trigger Button! Changing color back to white from {spriteRenderer.color}");
             spriteRenderer.color = Color.white;
             cannonSpriteRenderer.color = Color.white;
+            currentZone = Color.white;
         }
     }
 
     public void LoseLife()
     {
         currentLives--;
-        UIManager.Instance.UpdateLives(currentLives);
+        OnLivesChanged?.Invoke(currentLives);
         Debug.Log("Lives remaining: " + currentLives);
         if (currentLives <= 0)
         {
-            Debug.Log("Game Over!");
-            // animator.SetTrigger("Die");
-            AudioManager.Instance.StopSound("FX_Engine");
-            StartCoroutine(GameManager.Instance.GameOver());
+            Die();
         }
+    }
+
+    private void Die()
+    {
+        PlayerPrefs.SetInt("deathCount", PlayerPrefs.GetInt("deathCount", 0) + 1);
+        Debug.Log("Game Over!");
+        // animator.SetTrigger("Die");
+        AudioManager.Instance.StopSound("FX_Engine");
+        StartCoroutine(GameManager.Instance.GameOver());
     }
 
     public void SetFiringState(bool state)
@@ -169,6 +184,7 @@ public class Player : MonoBehaviour
             projectile.transform.rotation = cannon.transform.rotation;
             projectile.GetComponent<Projectile>().SetDirection(direction);
             projectile.GetComponent<Projectile>().SetColor(spriteRenderer.color);
+            projectile.GetComponent<Projectile>().isMulticolor = this.isMulticolor;
             Debug.Log($"Projectile fired towards {direction}");
             SetFiringState(true);
             cannon.GetComponent<Animator>().SetBool("isFiring", true);
@@ -191,7 +207,7 @@ public class Player : MonoBehaviour
     public void ResetPlayer()
     {
         currentLives = maxLives;
-        UIManager.Instance.UpdateLives(currentLives);
+        OnLivesChanged?.Invoke(currentLives);
         transform.position = Vector3.zero;
         transform.rotation = Quaternion.identity;
         spriteRenderer.color = Color.white;
@@ -205,7 +221,69 @@ public class Player : MonoBehaviour
         {
             currentLives = maxLives;
         }
-        UIManager.Instance.UpdateLives(currentLives);
+        OnLivesChanged?.Invoke(currentLives);
         Debug.Log("Healed! Current lives: " + currentLives);
+    }
+
+    public void ApplySpeedBoost(float amount, float duration)
+    {
+        IncreaseSpeed(amount);
+        StartCoroutine(SpeedBoostRoutine(duration));
+    }
+
+    private IEnumerator SpeedBoostRoutine(float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            if (GameManager.Instance.isGameActive) elapsed += Time.deltaTime;
+            yield return null;
+        }
+        ResetSpeed();
+        AudioManager.Instance.PlaySound("FX_PowerDown");
+    }
+
+    public void IncreaseSpeed(float amount)
+    {
+        speed += amount;
+    }
+    public void ResetSpeed()
+    {
+        speed = defaultSpeed;
+    }
+
+    public void ApplyMultiColorPowerup(float duration)
+    {
+        if (multiColorCoroutine != null)
+        {
+            StopCoroutine(multiColorCoroutine);
+        }
+        multiColorCoroutine = StartCoroutine(MultiColorPowerupRoutine(duration));
+    }
+
+    private IEnumerator MultiColorPowerupRoutine(float duration)
+    {
+        isMulticolor = true;
+        float elapsed = 0f;
+        float changeTimer = 0f;
+        while (elapsed < duration)
+        {
+            if (GameManager.Instance.isGameActive)
+            {
+                elapsed += Time.deltaTime;
+                changeTimer += Time.deltaTime;
+            }
+            if (changeTimer >= 0.5f)
+            {
+                spriteRenderer.color = Utils.Instance.GetRandomColorDifferentFrom(spriteRenderer.color);
+                cannonSpriteRenderer.color = spriteRenderer.color;
+                changeTimer = 0f;
+            }
+            yield return null;
+        }
+        spriteRenderer.color = currentZone;
+        cannonSpriteRenderer.color = currentZone;
+        AudioManager.Instance.PlaySound("FX_PowerDown");
+        isMulticolor = false;
     }
 }

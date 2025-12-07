@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public class PotionController : MonoBehaviour
+public class PotionController : DroppableObject
 {
     [SerializeField] private int healAmount = 2;
     
@@ -14,7 +14,7 @@ public class PotionController : MonoBehaviour
         {
             player.Heal(healAmount);
             AudioManager.Instance.PlaySound("FX_Heal");
-            SpawnManager.Instance.RetrievePotion(gameObject);
+            SpawnManager.Instance.RetrieveDroppable(gameObject);
         }
     }
 }
