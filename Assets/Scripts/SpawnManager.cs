@@ -273,8 +273,9 @@ public class SpawnManager : MonoBehaviour
     public void SpawnDroppableAtPosition(Vector3 position)
     {
         if (globalConfig.droppables == null || globalConfig.droppables.Count == 0) return;
-        
-        var randomData = globalConfig.droppables[Random.Range(0, globalConfig.droppables.Count)];
+        List<SpawnableObjectsData> validDroppables = globalConfig.droppables
+            .Where(d => GameManager.Instance.currentLevel >= d.spawnSinceAct).ToList();
+        var randomData = validDroppables[Random.Range(0, validDroppables.Count)];
         SpawnDroppable(randomData.objectType, position);
     }
     

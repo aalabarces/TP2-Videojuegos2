@@ -182,6 +182,7 @@ public class GameManager : MonoBehaviour
             fakeTimer = 60f;
             if (currentLevel == 1f) uiManager.InitializeTimer(fakeTimer);
             else uiManager.InitializeTimer(gameTimer);
+            OnTimerUpdated?.Invoke(gameTimer);
         }
         else
         {
@@ -349,10 +350,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("Exiting Game Scene...");
         // Cleanup: Stop listening when leaving the game 
         Enemy.OnEnemyDeath -= PlayerKilledEnemy;
-        
+        AudioManager.Instance.StopSound("Music_Game"); // stop game music so it goes back to start
         ChangeState(gameStates["Inactive"]);
         SpawnManager.Instance.ResetState();
-        // StopCoroutine(rutinaSpawn);
     }
 
     public void OnSceneLoaded(Scene scene, LoadSceneMode mode)

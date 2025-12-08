@@ -97,7 +97,8 @@ MonoBehaviour:
       subtitle: " La \xFAltima batalla, la final, la que terminar\xE1 con todas las
         batallas habidas y por haber, la definitiva, la que determinar\xE1 al campe\xF3n,
         al h\xE9roe, al sujeto capaz de haberse enfrentado a todos y sobrevivido,
-        el salvador, aquel que triunf\xF3 en la mayor de las adversidades, el ganador"
+        el salvador, aquel que triunf\xF3 en la mayor de las adversidades y nunca
+        sucumbi\xF3 al peso de tama\xF1a tarea sobre sus hombros"
       description: ' '
     availableLoot:
       HealthPack: 0

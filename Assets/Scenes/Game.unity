@@ -1383,8 +1383,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -9.923616, y: 19.726013}
-  m_SizeDelta: {x: 1525.2433, y: 214.8689}
+  m_AnchoredPosition: {x: -7.2587, y: 29}
+  m_SizeDelta: {x: 1530.5731, y: 249.5125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &197467249
 MonoBehaviour:
@@ -1406,10 +1406,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Di\xE1logo sucediendo en este espacio. Podr\xE1 ser que funcione as\xED..."
+  m_text: "Di\xE1logo sucediendo en este espacio. Podr\xE1 ser que funcione as\xED...
+    Hay que probar que entre un texto largo"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4d7be2dfef330f345b407eb49ef56357, type: 2}
+  m_sharedMaterial: {fileID: 8005377790104339240, guid: 4d7be2dfef330f345b407eb49ef56357, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1439,7 +1440,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -4867,8 +4868,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -9.923538, y: 19.726013}
-  m_SizeDelta: {x: 1749.6, y: 313.04}
+  m_AnchoredPosition: {x: -2.2358, y: 16.8018}
+  m_SizeDelta: {x: 1764.9755, y: 318.8865}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &550505863
 MonoBehaviour:
@@ -6923,8 +6924,8 @@ MonoBehaviour:
   m_text: "Hac\xE9 uso de todo lo aprendido en esta aventura\r\ny venc\xE9 al enemigo
     final"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f829dcfc941a454db602ddbbb46330a, type: 2}
+  m_sharedMaterial: {fileID: -31741023758059348, guid: 3f829dcfc941a454db602ddbbb46330a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7634,7 +7635,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -19.1, y: 92}
+  m_AnchoredPosition: {x: -19.1, y: 81.2}
   m_SizeDelta: {x: 259.319, y: -4.8132}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1272665496
@@ -7659,8 +7660,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Agustincito
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 47fd5bb86586d9f4285951808e6a311b, type: 2}
+  m_sharedMaterial: {fileID: 6609807708235855346, guid: 47fd5bb86586d9f4285951808e6a311b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8084,8 +8085,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Primer Acto
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f829dcfc941a454db602ddbbb46330a, type: 2}
+  m_sharedMaterial: {fileID: -31741023758059348, guid: 3f829dcfc941a454db602ddbbb46330a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8719,7 +8720,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -9, y: -19}
+  m_AnchoredPosition: {x: -9, y: -35}
   m_SizeDelta: {x: 811.3962, y: 393.8399}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1563405250
@@ -8745,10 +8746,11 @@ MonoBehaviour:
   m_text: "\rLa \xFAltima batalla, la final, la que terminar\xE1 con todas las batallas
     habidas y por haber, la definitiva, la que determinar\xE1 al campe\xF3n, al h\xE9roe,
     al sujeto capaz de haberse enfrentado a todos y sobrevivido, el salvador, aquel
-    que triunf\xF3 en la mayor de las adversidades, el ganador"
+    que triunf\xF3 en la mayor de las adversidades y nunca sucumbi\xF3 al peso de
+    tama\xF1a tarea sobre sus hombros"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f829dcfc941a454db602ddbbb46330a, type: 2}
+  m_sharedMaterial: {fileID: -31741023758059348, guid: 3f829dcfc941a454db602ddbbb46330a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9591,7 +9593,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4eaa0a3015da04d9c5094c20031133, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 5721063992142405918, guid: f5d507f1a62c57943bcf1e2867f6c402, type: 3}
   spawnDelay: 0
 --- !u!4 &2113818713
 Transform:

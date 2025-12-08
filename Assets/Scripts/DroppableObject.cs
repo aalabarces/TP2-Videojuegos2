@@ -47,7 +47,7 @@ public abstract class DroppableObject : MonoBehaviour
         // Wait until it's time to blink
         while (elapsedTime < blinkStartTime)
         {
-            elapsedTime += Time.deltaTime;
+            if (GameManager.Instance.isGameActive) elapsedTime += Time.deltaTime;
             yield return null;
         }
 

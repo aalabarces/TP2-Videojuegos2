@@ -51,7 +51,8 @@ enemigo que dispara
 
 /
 Tercer acto
-La última batalla, la final, la que terminará con todas las batallas habidas y por haber, la definitiva, la que determinará al campeón, al héroe, al sujeto capaz de haberse enfrentado a todos y sobrevivido, el salvador, aquel que triunfó en la mayor de las adversidades, el ganador
+
+La última batalla, la final, la que terminará con todas las batallas habidas y por haber, la definitiva, la que determinará al campeón, al héroe, al sujeto capaz de haberse enfrentado a todos y sobrevivido, el salvador, aquel que triunfó en la mayor de las adversidades y nunca sucumbió al peso de tamaña tarea sobre sus hombros
 / o /
 KILL BOSS
 
@@ -74,5 +75,3 @@ Perdiste
 No todo en la vida es ganar
 Podés probar de nuevo
 Hasta hay checkpoints
-
-Pero te mo

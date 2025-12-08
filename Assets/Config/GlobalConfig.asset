@@ -16,6 +16,7 @@ MonoBehaviour:
   - prefab: {fileID: 9117074348808057536, guid: 8044d041d5405d44ba3ac205b5006ab3, type: 3}
     maxPoolSize: 20
     objectType: EnemyBasic
+    spawnSinceAct: 0
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -43,6 +44,7 @@ MonoBehaviour:
   - prefab: {fileID: 9117074348808057536, guid: 3a8ff453d5ebe0445901d6944e30ef38, type: 3}
     maxPoolSize: 20
     objectType: EnemyFast
+    spawnSinceAct: 1.5
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -68,6 +70,7 @@ MonoBehaviour:
   - prefab: {fileID: 9117074348808057536, guid: eb9267961616e4b44b9609efa2e548e2, type: 3}
     maxPoolSize: 20
     objectType: EnemyHeavy
+    spawnSinceAct: 1.5
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -93,6 +96,7 @@ MonoBehaviour:
   - prefab: {fileID: 9117074348808057536, guid: 36cfd865e76f4694cb3c9f82791d5bec, type: 3}
     maxPoolSize: 20
     objectType: EnemyBlue
+    spawnSinceAct: 2
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -118,6 +122,7 @@ MonoBehaviour:
   - prefab: {fileID: 9117074348808057536, guid: 017c67bfcfda67147ac9e2e599567462, type: 3}
     maxPoolSize: 20
     objectType: EnemyGreen
+    spawnSinceAct: 2
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -143,12 +148,14 @@ MonoBehaviour:
   - prefab: {fileID: 9117074348808057536, guid: c8e993c648931df4bb318b0730c4d001, type: 3}
     maxPoolSize: 1
     objectType: EnemyBoss
+    spawnSinceAct: 3
     pool:
     - {fileID: 0}
     active: []
   - prefab: {fileID: 1531196551610668500, guid: 2b7480e0342d1fb45a2c6e340546309b, type: 3}
     maxPoolSize: 5
     objectType: EnemyBW
+    spawnSinceAct: 3
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -160,6 +167,7 @@ MonoBehaviour:
   - prefab: {fileID: 301968692461747684, guid: a502f1f6d1e3cb84783d13c30cfb67fc, type: 3}
     maxPoolSize: 5
     objectType: Potion
+    spawnSinceAct: 0
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -171,6 +179,7 @@ MonoBehaviour:
   - prefab: {fileID: 3865049023897099380, guid: 86fc973b5f38446439bf76c4cf3556d0, type: 3}
     maxPoolSize: 5
     objectType: SpeedBoost
+    spawnSinceAct: 0
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -181,6 +190,7 @@ MonoBehaviour:
   - prefab: {fileID: 8038104288353414148, guid: 2494d26120db9204295302baa3ea8a8a, type: 3}
     maxPoolSize: 5
     objectType: Multicolor
+    spawnSinceAct: 2
     pool:
     - {fileID: 0}
     - {fileID: 0}
@@ -193,6 +203,7 @@ MonoBehaviour:
   - prefab: {fileID: 5721063992142405918, guid: f5d507f1a62c57943bcf1e2867f6c402, type: 3}
     maxPoolSize: 20
     objectType: Projectile
+    spawnSinceAct: 0
     pool:
     - {fileID: 0}
     - {fileID: 0}

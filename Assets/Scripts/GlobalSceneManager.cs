@@ -62,6 +62,10 @@ public class GlobalSceneManager : MonoBehaviour
 
     public void StartNewGame()
     {
+        if (!PlayerPrefs.HasKey("hasPlayed"))
+        {
+            PlayerPrefs.SetInt("hasPlayed", 1);
+        }
         Debug.Log("Starting New Game...");
         GoToGame();
         StartCoroutine(GameManager.Instance.StartAct(1));
