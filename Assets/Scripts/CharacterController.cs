@@ -34,6 +34,7 @@ public class Player : MonoBehaviour
     public bool isMulticolor { get; private set; } = false;
     private Coroutine multiColorCoroutine;
     private Color currentZone = Color.white;
+    private bool isInvincible = false;
 
     void Awake()
     {
@@ -144,12 +145,21 @@ public class Player : MonoBehaviour
 
     public void LoseLife()
     {
+        if (isInvincible)
+        {
+            Debug.Log("Player is invincible, no life lost.");
+            return;
+        }
         currentLives--;
         OnLivesChanged?.Invoke(currentLives);
         Debug.Log("Lives remaining: " + currentLives);
         if (currentLives <= 0)
         {
             Die();
+        }
+        else
+        {
+            StartCoroutine(InvincibilityCoroutine(1.0f));
         }
     }
 
@@ -285,5 +295,21 @@ public class Player : MonoBehaviour
         cannonSpriteRenderer.color = currentZone;
         AudioManager.Instance.PlaySound("FX_PowerDown");
         isMulticolor = false;
+    }
+
+    private IEnumerator InvincibilityCoroutine(float duration)
+    {
+        isInvincible = true;
+        Color originalColor = spriteRenderer.color;
+        for (int i = 0; i < duration / 0.2f; i++)
+        {
+            // Flicker effect
+            spriteRenderer.color = new Color(originalColor.r, originalColor.g, originalColor.b, 0.5f);
+            yield return new WaitForSeconds(0.1f);
+            spriteRenderer.color = originalColor;
+            yield return new WaitForSeconds(0.1f);
+        }
+        spriteRenderer.color = originalColor;
+        isInvincible = false;
     }
 }

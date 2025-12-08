@@ -84,11 +84,16 @@ public class GameManager : MonoBehaviour
         }
         player = FindObjectOfType<Player>();
         Debug.Log("Player found: " + player);
+        while (SpawnManager.Instance == null)
+        {
+            yield return null;
+        }
+        Debug.Log("SpawnManager found: " + SpawnManager.Instance);
     }
 
     private bool AreReferencesEmpty()
     {
-        return uiManager == null || player == null;
+        return uiManager == null || player == null || SpawnManager.Instance == null;
     }
 
     public IEnumerator StartAct(float act = 1f)

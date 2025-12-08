@@ -84,6 +84,8 @@ public class EnemyBW : Enemy
     public override void ResetState()
     {
         base.ResetState();
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        sr.color = Color.white;
         deathZoneSpawned = false;
     }
 }

@@ -17,9 +17,7 @@ public class SpawnManager : MonoBehaviour
     private Dictionary<string, SpawnableObjectsData> droppableDict = new Dictionary<string, SpawnableObjectsData>();
     private Dictionary<string, SpawnableObjectsData> projectileDict = new Dictionary<string, SpawnableObjectsData>();
 
-    [SerializeField] private GameObject projectilePrefab; // Keeping for reference/fallback
     private List<GameObject> activeProjectiles = new List<GameObject>(); 
-
     public bool loopHasStarted { get; private set; } = false;
     public float spawnDelay;
     private float minDistanceBetweenEnemies;
@@ -28,8 +26,23 @@ public class SpawnManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (Instance == null) 
+        {
+            Instance = this;
+        }
+        else 
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
     }
 
     void Start()
