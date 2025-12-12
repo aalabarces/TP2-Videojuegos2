@@ -247,7 +247,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4eaa0a3015da04d9c5094c20031133, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 5721063992142405918, guid: f5d507f1a62c57943bcf1e2867f6c402, type: 3}
   spawnDelay: 0
 --- !u!1 &923517318
 GameObject:
@@ -374,6 +373,8 @@ MonoBehaviour:
   currentLevelData:
     act: 0
     timer: 0
+    hasTitleAnimation: 0
+    hasColorZones: 0
     enemyData:
       availableEnemies: []
       firstEnemyType: 
@@ -390,6 +391,7 @@ MonoBehaviour:
         SpeedBoost: 0
         DamageBoost: 0
   fakeTimer: 0
+  powerCooldownManager: {fileID: 0}
 --- !u!114 &1111914444
 MonoBehaviour:
   m_ObjectHideFlags: 0

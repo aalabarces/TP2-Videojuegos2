@@ -271,4 +271,16 @@ public class Boss : Enemy
     {
         Die();
     }
+    public override void ReactToPlayerPower()
+    {
+        StartCoroutine(StunCoroutine(2f));
+    }
+
+    private IEnumerator StunCoroutine(float duration)
+    {
+        float originalSpeed = maxSpeed;
+        maxSpeed = 0f;
+        yield return new WaitForSeconds(duration);
+        maxSpeed = originalSpeed;
+    }
 }

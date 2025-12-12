@@ -37,6 +37,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Slider sliderMasterVolume;
     [SerializeField] private Slider sliderMusicVolume;
     [SerializeField] private Slider sliderFXVolume;
+    [SerializeField] private GameObject powerAvailableUI;
     private float maxTime;
 
     void Awake()
@@ -69,7 +70,11 @@ public class UIManager : MonoBehaviour
             InitializeHearts(player.maxLives);
             UpdateLives(player.currentLives);
             player.OnLivesChanged += UpdateLives;
+            player.OnPowerUsed += ReactToPlayerPower;
         }
+
+        PowerCooldownManager powerCooldownManager = FindObjectOfType<PowerCooldownManager>();
+        if (powerCooldownManager != null) powerCooldownManager.OnPowerAvailable += ReactToPowerAvailable;
 
         HideEverything();
         getVolumeSettingsFromPrefsAndApply();
@@ -89,6 +94,9 @@ public class UIManager : MonoBehaviour
         {
             player.OnLivesChanged -= UpdateLives;
         }
+
+        PowerCooldownManager powerCooldownManager = FindObjectOfType<PowerCooldownManager>();
+        if (powerCooldownManager != null) powerCooldownManager.OnPowerAvailable -= ReactToPowerAvailable;
     }
 
     public void HideEverything()
@@ -111,6 +119,7 @@ public class UIManager : MonoBehaviour
         bossHealthBar.gameObject.SetActive(false);
         prettyTimer.SetActive(false);
         HideHearts();
+        powerAvailableUI.SetActive(false);
     }
 
     public void ShowHud()
@@ -144,6 +153,10 @@ public class UIManager : MonoBehaviour
         else
         {
             bossHealthBar.gameObject.SetActive(false);
+        }
+        if (GameManager.Instance.powerCooldownManager.powerAvailable)
+        {
+            powerAvailableUI.SetActive(true);
         }
     }
 
@@ -328,6 +341,10 @@ public class UIManager : MonoBehaviour
         dialogue.SetActive(false);
     }
 
+    public void ShowFakeBack()
+    {
+        fakeBack.SetActive(true);
+    }
     public void HideFakeBack()
     {
         fakeBack.SetActive(false);
@@ -423,5 +440,15 @@ public class UIManager : MonoBehaviour
         scoreText.color = Color.black;
         scoreText.fontSize = 56;
         scoreText.fontStyle = (FontStyles)FontStyle.Bold;
+    }
+
+    private void ReactToPlayerPower()
+    {
+        powerAvailableUI.SetActive(false);
+    }
+
+    private void ReactToPowerAvailable()
+    {
+        powerAvailableUI.SetActive(true);
     }
 }

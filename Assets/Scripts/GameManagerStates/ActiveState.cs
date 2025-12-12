@@ -19,6 +19,10 @@ public class ActiveState : IGameState
         {
             handleClick(manager);
         }
+        if (Input.GetKeyDown(KeyCode.E) && manager.powerCooldownManager.powerAvailable)
+        {
+            manager.player.GoBoom();
+        }
         // Cheat keys
         if (Input.GetKeyDown(KeyCode.P) && Input.GetKey(KeyCode.LeftShift))
         {

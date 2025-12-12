@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using System.Linq;
+using Unity.VisualScripting;
 
 public class SpawnManager : MonoBehaviour
 {
@@ -51,6 +52,8 @@ public class SpawnManager : MonoBehaviour
         spawnDelay = globalConfig.spawnDelay;
         minDistanceBetweenEnemies = globalConfig.minDistanceBetweenEnemies;
         spawnOffsetFromScreen = globalConfig.spawnOffsetFromScreen;
+        Player player = FindObjectOfType<Player>();
+        if (player != null) player.OnPowerUsed += PlayerUsedPower;
     }
 
     public void StartEnemySpawnLoop()
@@ -387,5 +390,19 @@ public class SpawnManager : MonoBehaviour
         
         currentSpawned.Clear();
         activeProjectiles.Clear();
+    }
+
+    private void PlayerUsedPower()
+    {
+        currentSpawned.ForEach(enemyGO =>
+        {
+            Enemy enemy = enemyGO.GetComponent<Enemy>();
+            enemy.ReactToPlayerPower();
+        });
+        activeProjectiles.ForEach(projectileGO =>
+        {
+            Projectile projectile = projectileGO.GetComponent<Projectile>();
+            projectile.ReactToPlayerPower();
+        });
     }
 }

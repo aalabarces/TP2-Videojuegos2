@@ -95,10 +95,15 @@ public class Projectile : MonoBehaviour
         }
         if (IsCollidable(collision.gameObject.tag))
         {
-            AudioManager.Instance.PlaySound("FX_Explosion");
-            animator.SetBool("die", true);
-            direction = Vector2.zero; // stop moving
+            Explode();
         }
+    }
+
+    private void Explode()
+    {
+        AudioManager.Instance.PlaySound("FX_Explosion");
+        animator.SetBool("die", true);
+        direction = Vector2.zero; // stop moving
     }
 
     private bool IsCollidable(string tag)
@@ -110,5 +115,9 @@ public class Projectile : MonoBehaviour
     {
         ResetAnimator();
         SpawnManager.Instance.ReturnProjectileToPool(gameObject);
+    }
+    public void ReactToPlayerPower()
+    {
+        Explode();
     }
 }

@@ -9,6 +9,7 @@ using System.Collections;
 public class Player : MonoBehaviour
 {
     public event Action<int> OnLivesChanged;
+    public event Action OnPowerUsed;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -143,14 +144,14 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void LoseLife()
+    public void LoseLife(int amount = 1)
     {
         if (isInvincible)
         {
             Debug.Log("Player is invincible, no life lost.");
             return;
         }
-        currentLives--;
+        currentLives -= amount;
         OnLivesChanged?.Invoke(currentLives);
         Debug.Log("Lives remaining: " + currentLives);
         if (currentLives <= 0)
@@ -311,5 +312,12 @@ public class Player : MonoBehaviour
         }
         spriteRenderer.color = originalColor;
         isInvincible = false;
+    }
+
+    public void GoBoom()
+    {
+        AudioManager.Instance.PlaySound("FX_Boom");
+        OnPowerUsed?.Invoke();
+        LoseLife(2);
     }
 }

@@ -155,11 +155,9 @@ public class Enemy : MonoBehaviour
             sr.transform.rotation = Quaternion.Euler(0, 0, angle - 90);
         }
     }
-    private void LevelUp()
+    public virtual void ReactToPlayerPower()
     {
-        baseHealth *= growthMultiplier;
-        maxSpeed *= growthMultiplier;
-        health = baseHealth;
+        Die();
     }
 }
 

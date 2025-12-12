@@ -6,6 +6,12 @@ public class DeathZone : MonoBehaviour
 {
     public float damageInterval = 1f;   // 1 vez por segundo
     private float damageTimer = 0f;
+    [SerializeField] private float lifetime = 5f;
+
+    void Start()
+    {
+        Invoke("DestroySelf", lifetime); 
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -44,5 +50,10 @@ public class DeathZone : MonoBehaviour
         {
             damageTimer = 0f; // reset cuando sale
         }
+    }
+
+    public void DestroySelf()
+    {
+        Destroy(gameObject);
     }
 }

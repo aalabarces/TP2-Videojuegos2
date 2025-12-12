@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
 
     public Dictionary<string, IGameState> gameStates = new Dictionary<string, IGameState>();
     public IGameState currentState;
-    private Coroutine rutinaSpawn;
+    public PowerCooldownManager powerCooldownManager;
 
     void Awake()
     {
@@ -89,117 +89,163 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
         Debug.Log("SpawnManager found: " + SpawnManager.Instance);
+        while (FindObjectOfType<PowerCooldownManager>() == null)
+        {
+            yield return null;
+        }
+        powerCooldownManager = FindObjectOfType<PowerCooldownManager>();
+        Debug.Log("PowerCooldownManager found: " + powerCooldownManager);
     }
 
     private bool AreReferencesEmpty()
     {
-        return uiManager == null || player == null || SpawnManager.Instance == null;
+        return uiManager == null || player == null || SpawnManager.Instance == null || powerCooldownManager == null;
     }
 
     public IEnumerator StartAct(float act = 1f)
     {
-        // Make sure gameplay is ready:
-        if (AreReferencesEmpty())
-        {
-            Debug.Log("Getting references...");
-            yield return GetReferences();
-        }
-        // Start SpawnManager loop if not started
-        if (SpawnManager.Instance.loopHasStarted == false)
-        {
-            Debug.Log("Starting SpawnManager loop...");
-            // rutinaSpawn = StartCoroutine(SpawnManager.Instance.SpawnLoop());
-            SpawnManager.Instance.StartEnemySpawnLoop();
-        }
+        yield return EnsureReferencesReady();
+        yield return PrepareSpawnManager();
         yield return ResetState();
-        // Load level data
+
+        if (!LoadLevelData(act))
+            yield break;
+
+        SetupLevelParameters(act);
+
+        // Title screen + diálogos intro
+        yield return HandleActIntroSequence(act);
+
+        // Configuración particular del acto (diálogos, UI, enemigos, cooldowns…)
+        ApplyActRules(act);
+
+        // Vuelve a estado Inactive antes del countdown
+        ChangeState(gameStates["Inactive"]);
+
+        yield return WaitForCountdown();
+
+        StartGameplay(act);
+    }
+
+    private IEnumerator EnsureReferencesReady()
+    {
+        if (AreReferencesEmpty())
+            yield return GetReferences();
+    }
+
+    private IEnumerator PrepareSpawnManager()
+    {
+        if (!SpawnManager.Instance.loopHasStarted)
+            SpawnManager.Instance.StartEnemySpawnLoop();
+
+        yield return null;
+    }
+    private bool LoadLevelData(float act)
+    {
         currentLevelData = GetLevelData(act);
         if (currentLevelData == null)
         {
             Debug.LogError("Act " + act + " no encontrado!");
-            yield return null;
+            return false;
         }
+
         currentLevel = act;
         PlayerPrefs.SetFloat("currentLevel", currentLevel);
         PlayerPrefs.Save();
-        SpawnManager.Instance.spawnDelay = currentLevelData.spawnInterval;
-        if (act < 2f) UIManager.Instance.HideColorTriggers();
-        else UIManager.Instance.ShowColorTriggers();
-        ChangeState(gameStates["Inactive"]);
+
+        return true;
+    }
+    private IEnumerator HandleActIntroSequence(float act)
+    {
         if (currentLevelData.titles.title != "")
         {
-            // Show Act Title Screen
-            if (act == 2f) StartCoroutine(uiManager.title.StartColorTitleCoroutine());
+            if (currentLevelData.hasTitleAnimation) StartCoroutine(uiManager.title.StartColorTitleCoroutine());
+
             uiManager.title.SetupTitles(currentLevelData.titles);
-            // StartCoroutine(uiManager.title.StopTitleIfKeyPressed());
             yield return uiManager.title.ShowTitle();
         }
-        while (uiManager.title.isPlaying)
-        {
-            yield return null;
-        }
-        switch (act)
-        {
-            case 1f:
-                UIManager.Instance.HideHearts();
-                UIManager.Instance.MakeScoreUgly();
-                ChangeState(gameStates["Dialogue"]);
-                yield return DialogueManager.Instance.PlayDialogueSequence("Act1_Intro");
-                yield return new WaitUntil(() => Input.anyKey);
-                break;
-            case 1.5f:
-                UIManager.Instance.MakeScoreNice();
-                UIManager.Instance.ChangeLivesTextToHearts();
-                UIManager.Instance.HideFakeBack();
-                break;
-            case 2f:
-                UIManager.Instance.MakeScoreNice();
-                UIManager.Instance.ChangeLivesTextToHearts();
-                UIManager.Instance.HideFakeBack();
-                SpawnManager.Instance.ChangeEnemyStatesToSeek();
-                break;
-            case 3f:
-                UIManager.Instance.MakeScoreNice();
-                UIManager.Instance.ChangeLivesTextToHearts();
-                UIManager.Instance.HideFakeBack();
-                ChangeState(gameStates["Dialogue"]);
-                yield return DialogueManager.Instance.PlayDialogueSequence("Act3_Intro");
-                yield return new WaitUntil(() => Input.anyKey);
-                break;
-            default:
-                break;
-        }
-        
-        if (currentState != gameStates["Inactive"]) ChangeState(gameStates["Inactive"]);
 
-        // Start Countdown
-        uiManager.countdownText.gameObject.SetActive(true);
-        yield return WaitForCountdown();
-        // Start Game
-        ChangeState(gameStates["Active"]);
-        if (currentLevelData.timer > 0)
+        while (uiManager.title.isPlaying)
+            yield return null;
+
+        if (act == 1f)
         {
-            timerIsActive = true;
-            Debug.Log("Setting game timer to: " + currentLevelData.timer);
-            gameTimer = currentLevelData.timer;
-            fakeTimer = 60f;
-            if (currentLevel == 1f) uiManager.InitializeTimer(fakeTimer);
-            else uiManager.InitializeTimer(gameTimer);
-            OnTimerUpdated?.Invoke(gameTimer);
+            ChangeState(gameStates["Dialogue"]);
+            yield return DialogueManager.Instance.PlayDialogueSequence("Act1_Intro");
+            yield return new WaitUntil(() => Input.anyKey);
+        }
+
+        if (act == 3f)
+        {
+            ChangeState(gameStates["Dialogue"]);
+            yield return DialogueManager.Instance.PlayDialogueSequence("Act3_Intro");
+            yield return new WaitUntil(() => Input.anyKey);
+        }
+    }
+
+    private void SetupLevelParameters(float act)
+    {
+        SpawnManager.Instance.spawnDelay = currentLevelData.spawnInterval;
+
+        if (act < 2f) UIManager.Instance.HideColorTriggers();
+        else UIManager.Instance.ShowColorTriggers();
+    }
+
+    private void ApplyActRules(float act)
+    {
+        if (act == 1f)
+        {
+            // Act 1 specific ugly UI
+            UIManager.Instance.HideHearts();
+            UIManager.Instance.MakeScoreUgly();
+            UIManager.Instance.ShowFakeBack();
         }
         else
         {
-            Debug.Log("No timer for this act.");
-            timerIsActive = false;
-            OnTimerUpdated?.Invoke(0);
-            uiManager.prettyTimer.SetActive(false);
+            UIManager.Instance.MakeScoreNice();
+            UIManager.Instance.ChangeLivesTextToHearts();
+            UIManager.Instance.HideFakeBack();
         }
-        SpawnManager.Instance.SpawnFirstEnemyForCurrentLevel();
-        uiManager.ShowHud();
-        yield return new WaitForSeconds(1);
-        uiManager.HideCountdownText();
+
+
+        if (act == 2f)
+            SpawnManager.Instance.ChangeEnemyStatesToSeek();
+
+        // Aquí activás el cooldown
+        if (act >= 2f)
+            powerCooldownManager.EnablePower();
     }
 
+    private void StartGameplay(float act)
+{
+    ChangeState(gameStates["Active"]);
+
+    if (currentLevelData.timer > 0)
+    {
+        timerIsActive = true;
+        gameTimer = currentLevelData.timer;
+        fakeTimer = 60f;
+
+        uiManager.InitializeTimer(act == 1f ? fakeTimer : gameTimer);
+        OnTimerUpdated?.Invoke(gameTimer);
+    }
+    else
+    {
+        timerIsActive = false;
+        OnTimerUpdated?.Invoke(0);
+        uiManager.prettyTimer.SetActive(false);
+    }
+
+    SpawnManager.Instance.SpawnFirstEnemyForCurrentLevel();
+    uiManager.ShowHud();
+    StartCoroutine(HideCountdownDelayed());
+}
+
+private IEnumerator HideCountdownDelayed()
+{
+    yield return new WaitForSeconds(1);
+    uiManager.HideCountdownText();
+}
 
     public void StartGame()
     {
@@ -240,7 +286,7 @@ public class GameManager : MonoBehaviour
         yield return null;
     }
 
-    public void PlayerKilledEnemy(Enemy enemy) 
+    public void PlayerKilledEnemy(Enemy enemy)
     {
         IncreaseScore(enemy.scoreValue);
     }
@@ -360,6 +406,9 @@ public class GameManager : MonoBehaviour
 
     public void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == "Game") Enemy.OnEnemyDeath += PlayerKilledEnemy;
+        if (scene.name == "Game") 
+        {
+            Enemy.OnEnemyDeath += PlayerKilledEnemy; 
+        }
     }
 }

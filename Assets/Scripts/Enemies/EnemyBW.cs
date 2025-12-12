@@ -6,7 +6,6 @@ using UnityEngine;
 public class EnemyBW : Enemy
 {
     [SerializeField] private GameObject DeathZonePrefab;
-    private GameObject deathZoneInstance;
     private bool deathZoneSpawned = false;
 
     void Start()
@@ -15,8 +14,15 @@ public class EnemyBW : Enemy
         currentState.EnterState(this);
     } 
 
+    protected override void FixedUpdate()
+    {
+        if (deathZoneSpawned) return;
+        base.FixedUpdate();
+    }
+
     protected override void Update()
     {
+        if (deathZoneSpawned) return;
         base.Update();
         if (DistanceToPlayer() < 1.5f && !deathZoneSpawned)
         {
@@ -54,20 +60,11 @@ public class EnemyBW : Enemy
     {
         if (DeathZonePrefab != null)
         {
-            deathZoneInstance = Instantiate(DeathZonePrefab, position, Quaternion.identity);
-            Invoke("DestroyDeathZone", 5f); // Destroy after 5 seconds
+            Instantiate(DeathZonePrefab, position, Quaternion.identity);
         }
         else
         {
             Debug.LogWarning("DeathZonePrefab is not assigned in EnemyBW.");
-        }
-    }
-
-    private void DestroyDeathZone()
-    {
-        if (deathZoneInstance != null)
-        {
-            Destroy(deathZoneInstance);
         }
     }
 

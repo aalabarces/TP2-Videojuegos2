@@ -43,6 +43,8 @@ public class LevelData
 {
     public float act;
     public float timer;
+    public bool hasTitleAnimation;
+    public bool hasColorZones;
     public EnemyData enemyData;
     public float spawnInterval;
     public TitleData titles;
