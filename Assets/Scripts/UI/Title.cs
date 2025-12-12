@@ -60,6 +60,7 @@ public class Title : MonoBehaviour
 
     public IEnumerator ShowTitle()
     {
+        isPlaying = true;
         skipTitle = false;
         StartCoroutine(StopTitleIfKeyPressed());
         Debug.Log("Showing title screen...");
@@ -138,6 +139,7 @@ public class Title : MonoBehaviour
             textElement.gameObject.SetActive(false);
         }
         backgroundPanel.SetActive(false);
+        isPlaying = false;
         isPlayingColorCoroutine = false;
         explanationText.color = Color.white;
     }

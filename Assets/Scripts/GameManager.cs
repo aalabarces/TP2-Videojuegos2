@@ -134,7 +134,10 @@ public class GameManager : MonoBehaviour
             // StartCoroutine(uiManager.title.StopTitleIfKeyPressed());
             yield return uiManager.title.ShowTitle();
         }
-        
+        while (uiManager.title.isPlaying)
+        {
+            yield return null;
+        }
         switch (act)
         {
             case 1f:
@@ -192,9 +195,9 @@ public class GameManager : MonoBehaviour
             uiManager.prettyTimer.SetActive(false);
         }
         SpawnManager.Instance.SpawnFirstEnemyForCurrentLevel();
+        uiManager.ShowHud();
         yield return new WaitForSeconds(1);
         uiManager.HideCountdownText();
-        uiManager.ShowHud();
     }
 
 
